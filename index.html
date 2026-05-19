@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Studio 11&amp;26 | The Art of Grooming</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#32302a",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#d5c4ae",
+                        "tertiary-container": "#c6bdbb",
+                        "on-surface": "#e7e2d9",
+                        "surface-container-highest": "#37352f",
+                        "surface-bright": "#3b3933",
+                        "on-primary": "#432c00",
+                        "inverse-primary": "#7e5700",
+                        "outline-variant": "#504534",
+                        "on-secondary-fixed": "#211a19",
+                        "on-tertiary": "#352f2e",
+                        "inverse-surface": "#e7e2d9",
+                        "tertiary-fixed": "#eae0de",
+                        "primary": "#ffd492",
+                        "secondary-fixed": "#eedfdd",
+                        "surface-container": "#21201a",
+                        "surface-container-low": "#1d1c16",
+                        "secondary-container": "#504746",
+                        "surface-container-high": "#2c2a24",
+                        "primary-container": "#f6b332",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#0f0e09",
+                        "on-secondary": "#372e2d",
+                        "primary-fixed-dim": "#feba39",
+                        "on-tertiary-fixed-variant": "#4b4544",
+                        "secondary-fixed-dim": "#d1c3c2",
+                        "surface": "#15130e",
+                        "pure-white": "#FFFFFF",
+                        "secondary": "#d1c3c2",
+                        "tertiary-fixed-dim": "#cec4c3",
+                        "outline": "#9d8f7a",
+                        "on-error-container": "#ffdad6",
+                        "tertiary": "#e3d9d7",
+                        "background": "#15130e",
+                        "gold-muted": "#C5963E",
+                        "surface-dim": "#15130e",
+                        "charcoal": "#1A1A1A",
+                        "on-secondary-fixed-variant": "#4e4544",
+                        "obsidian": "#0A0A0A",
+                        "primary-fixed": "#ffdeac",
+                        "surface-tint": "#feba39",
+                        "on-primary-fixed": "#281900",
+                        "surface-variant": "#37352f",
+                        "on-primary-fixed-variant": "#604100",
+                        "on-tertiary-fixed": "#1f1b1a",
+                        "on-tertiary-container": "#524c4b",
+                        "on-background": "#e7e2d9",
+                        "on-error": "#690005",
+                        "on-primary-container": "#684700",
+                        "on-secondary-container": "#c3b5b4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "stack-md": "32px",
+                        "stack-sm": "16px",
+                        "section-padding": "120px",
+                        "container-max": "1280px",
+                        "gutter": "32px",
+                        "stack-lg": "64px"
+                    },
+                    "fontFamily": {
+                        "nav-link": ["Hanken Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "display-lg": ["Playfair Display"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "headline-md": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "nav-link": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-lg": ["84px", { "lineHeight": "92px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "56px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.2em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #e7e2d9;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 212, 146, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 15px rgba(197, 150, 62, 0.3);
+        }
+
+        .nav-link-hover {
+            position: relative;
+        }
+
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #ffd492;
+            transition: width 0.4s ease;
+        }
+
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+
+        .card-hover {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(67, 58, 57, 0.3);
+        }
+
+        .service-table-row {
+            transition: all 0.2s ease;
+        }
+
+        .service-table-row:hover {
+            background-color: rgba(197, 150, 62, 0.1);
+            border-left-color: #C5963E;
+        }
+
+        /* Remove film-grain texture */
+        .film-grain {
+            display: none;
+        }
+
+        .map-iframe {
+            filter: grayscale(0.8) contrast(1.2) brightness(0.8);
+            transition: filter 0.3s ease;
+        }
+
+        .map-iframe:hover {
+            filter: grayscale(0) contrast(1) brightness(1);
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-primary/30 selection:text-primary">
+
+    <!-- TopNavBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/10 transition-all duration-500 glass-nav"
+        id="main-nav">
+        <div class="flex justify-between items-center px-gutter py-4 w-full max-w-container-max mx-auto">
+            <!-- LOGO ATUALIZADA -->
+            <a class="flex items-center gap-4 hover:opacity-80 transition-opacity" href="#">
+                <img alt="Studio 11&amp;26 Logo" class="h-12 w-12 object-contain"
+                    src="https://img-appbarber-appbeleza.s3.amazonaws.com/studio1126-kbvd%2F1764730302292" />
+                <span class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface">Studio
+                    11&amp;26</span>
+            </a>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="font-nav-link text-nav-link text-primary font-bold border-b-2 border-primary pb-1 transition-all duration-300"
+                    href="#studio">O Studio</a>
+                <a class="font-nav-link text-nav-link text-on-surface-variant hover:text-gold-muted transition-colors duration-500 nav-link-hover"
+                    href="#experiencia">Experiência</a>
+                <a class="font-nav-link text-nav-link text-on-surface-variant hover:text-gold-muted transition-colors duration-500 nav-link-hover"
+                    href="#servicos">Serviços</a>
+                <a class="font-nav-link text-nav-link text-on-surface-variant hover:text-gold-muted transition-colors duration-500 nav-link-hover"
+                    href="#equipe">Equipe</a>
+                <a class="font-nav-link text-nav-link text-on-surface-variant hover:text-gold-muted transition-colors duration-500 nav-link-hover"
+                    href="#planos">Planos</a>
+                <a class="font-nav-link text-nav-link text-on-surface-variant hover:text-gold-muted transition-colors duration-500 nav-link-hover"
+                    href="#localizacao">Localização</a>
+            </nav>
+            <!-- Actions -->
+            <div class="hidden md:flex items-center gap-6">
+                <a class="font-label-caps text-label-caps text-gold-muted hover:text-primary transition-colors tracking-widest"
+                    href="#planos">Clube 11&amp;26</a>
+                <button
+                    class="font-label-caps text-label-caps uppercase border-2 border-gold-muted text-primary px-6 py-3 rounded-none hover:bg-gold-muted hover:text-charcoal transition-all duration-300 btn-primary">Agendar
+                    horário</button>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-on-surface hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[32px]">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-section-padding overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-transparent z-10"></div>
+            <div class="absolute inset-0 bg-charcoal/40 z-10 mix-blend-multiply"></div>
+            <img alt="Onde a Tradição Encontra a Exclusividade" class="w-full h-full object-cover object-center"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUrsQYdgXdAbS8dRHokfkyw0RZgB9aCO0EI5y7uN_fOiA_GR2OhIH3i5r2d8kKQVvjWUAYIHImrpIa7sha5Bvz4Oe9ht7F7p01QY7fiOEyA2qZs3aP1NtcFoBIOcpDv1kaNBgjQRKXU_444tqH0V-Cb2vJsJeLNCRRHa7dGPhemRkWAyxnpNvqFpDTp3KSNLdQPZIKv90IvwgSj8Ux-wJtDUfERCaWM1DF66gVAOt2xahA2DpRL01mCGAxf1WAWgNOFuVG1oyvJ5t8" />
+        </div>
+        <div
+            class="relative z-20 w-full max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <div class="md:col-span-8 lg:col-span-7 flex flex-col gap-stack-md fade-up">
+                <h1 class="font-display-lg text-display-lg text-pure-white drop-shadow-2xl">Onde a Tradição <br /><span
+                        class="text-primary italic font-normal">Encontra a Exclusividade</span></h1>
+                <p
+                    class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl border-l-2 border-gold-muted pl-6">
+                    Muito mais que um corte, uma experiência de lifestyle no Studio 11&amp;26. Elevando o padrão da
+                    barbearia clássica à maestria editorial.</p>
+                <div class="flex flex-col sm:flex-row gap-6 pt-stack-sm">
+                    <button
+                        class="bg-primary text-charcoal font-label-caps text-label-caps px-8 py-4 uppercase tracking-widest hover:bg-gold-muted transition-colors btn-primary">Agendar
+                        Horário</button>
+                    <a class="border border-outline-variant text-on-surface font-label-caps text-label-caps px-8 py-4 uppercase tracking-widest hover:border-primary hover:text-primary transition-all text-center"
+                        href="#studio">Conheça o Studio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre o Studio -->
+    <section class="py-section-padding bg-obsidian" id="studio">
+        <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+            <div class="md:col-span-5 fade-up">
+                <span
+                    class="font-label-caps text-label-caps text-gold-muted block mb-4 uppercase tracking-[0.3em]">Nossa
+                    Essência</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-md">A Arte do Grooming</h2>
+                <div class="flex flex-col gap-6 text-on-surface-variant font-body-md">
+                    <p>No Studio 11&amp;26, não apenas cortamos cabelo; nós esculpimos a identidade. Nossa herança é
+                        construída sobre a base do artesanato impecável, onde cada detalhe é uma homenagem à tradição da
+                        barbearia de luxo.</p>
+                    <p>Criamos um santuário para o homem moderno. Um ambiente onde o tempo desacelera, permitindo que
+                        você aprecie rituais clássicos com um toque contemporâneo. É uma jornada sensorial desenhada
+                        para o relaxamento absoluto e o refinamento pessoal.</p>
+                </div>
+            </div>
+            <div class="md:col-span-6 md:col-start-7 relative fade-up" style="transition-delay: 200ms;">
+                <div class="aspect-[4/5] relative bg-charcoal">
+                    <img alt="A Arte do Grooming"
+                        class="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-1000"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFKRHxWCbhdpRmayPhVy5TrEpbftl42m1DjkQaJWHToKvgamZZkQGpjerQB0NOoVfl46s5kRCifj_2eKblSX4a_UDKJ6s1a-RBw3YujkkcfoThCWV8quePnHsn_TktYHp-k0-iwQKdPF24I4VgN2dLKIyBCpp9io_2m4EGyeNPIggaZ-XMroja5aC6suVNBaJSRT0OS4KgjRr_Pa5crFa6PMUYkwm73kR8_VPOlIRZROwu_HmevdhSQDjPPhKMMtk1-ZDwhGDI9BlE" />
+                </div>
+                <div
+                    class="absolute -bottom-10 -left-10 bg-surface-container p-8 border border-outline-variant/30 hidden md:block">
+                    <p class="font-headline-md text-headline-md text-primary font-serif italic">"Precisão em cada
+                        movimento."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiência -->
+    <section class="py-section-padding bg-charcoal" id="experiencia">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="text-center mb-section-padding fade-up">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">O Padrão 11&amp;26</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mt-4 max-w-2xl mx-auto">Elevamos cada etapa
+                    do seu cuidado pessoal.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[400px]">
+                <div
+                    class="md:col-span-2 bg-surface-container-low p-10 flex flex-col justify-end relative overflow-hidden group card-hover fade-up">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/40 to-transparent z-10">
+                    </div>
+                    <div
+                        class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?q=80&amp;w=2000&amp;auto=format&amp;fit=crop')] bg-cover bg-center group-hover:scale-105 transition-transform duration-1000 opacity-40 grayscale group-hover:grayscale-0 z-0">
+                    </div>
+                    <div class="relative z-20">
+                        <span class="material-symbols-outlined text-primary text-[40px] mb-4">diamond</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Ambiente Exclusivo</h3>
+                        <p class="font-body-md text-on-surface-variant max-w-md">Design minimalista, poltronas em couro
+                            premium e iluminação pensada para o seu relaxamento absoluto, acompanhado do nosso bar
+                            selecionado.</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container p-10 flex flex-col justify-between card-hover fade-up border border-outline-variant/10">
+                    <span class="material-symbols-outlined text-gold-muted text-[32px]">handshake</span>
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-2xl">Atendimento
+                            Personalizado</h3>
+                        <p class="font-body-md text-on-surface-variant">Consultoria de visagismo antes de cada serviço.
+                            Entendemos seu estilo para criar uma assinatura única.</p>
+                    </div>
+                </div>
+                <div
+                    class="bg-primary/5 p-10 flex flex-col justify-between border border-primary/20 card-hover fade-up">
+                    <span class="material-symbols-outlined text-primary text-[32px]">star</span>
+                    <div>
+                        <span
+                            class="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-2 block">Premium</span>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-2 text-2xl">Assinatura Clube
+                            11&amp;26</h3>
+                        <p class="font-body-md text-on-surface-variant">Benefícios exclusivos, prioridade de agendamento
+                            e acesso a eventos restritos para nossos membros mais fiéis.</p>
+                    </div>
+                </div>
+                <div
+                    class="md:col-span-2 bg-surface-container-low p-10 flex items-center justify-center card-hover fade-up border border-outline-variant/10">
+                    <div class="text-center max-w-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-4">A excelência não é um ato, é
+                            um hábito.</h3>
+                        <p class="font-body-md text-on-surface-variant">Agende sua primeira sessão e sinta a diferença.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Premium (com âncora para a tabela) -->
+    <section class="py-section-padding bg-obsidian relative" id="servicos">
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-charcoal opacity-50 hidden lg:block"></div>
+        <div class="max-w-container-max mx-auto px-gutter relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <div class="lg:col-span-4 fade-up">
+                <div class="sticky top-32">
+                    <span
+                        class="font-label-caps text-label-caps text-gold-muted block mb-4 uppercase tracking-widest">Portfólio</span>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-6">Serviços Premium</h2>
+                    <p class="font-body-md text-on-surface-variant mb-10">Rituais desenhados para elevar sua imagem.
+                        Cada serviço é uma jornada de cuidado, precisão e estilo.</p>
+                    <!-- Âncora para a seção Nossos Serviços -->
+                    <a href="#tabela-servicos"
+                        class="font-label-caps text-label-caps uppercase border-b-2 border-primary text-primary pb-1 hover:text-pure-white hover:border-pure-white transition-colors cursor-pointer">Ver
+                        todos os serviços</a>
+                </div>
+            </div>
+            <div class="lg:col-span-7 lg:col-start-6 flex flex-col gap-0">
+                <div
+                    class="group border-b border-[#433A39] py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 fade-up hover:bg-surface-container-low transition-colors px-4 -mx-4 cursor-pointer">
+                    <div class="max-w-md">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-2xl mb-2">
+                            Corte Premium</h3>
+                        <p class="font-body-md text-on-surface-variant">Consultoria de visagismo, lavagem relaxante,
+                            corte escultural e finalização com produtos de alta performance.</p>
+                    </div><span
+                        class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors transform group-hover:translate-x-2">arrow_forward</span>
+                </div>
+                <div
+                    class="group border-b border-[#433A39] py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 fade-up hover:bg-surface-container-low transition-colors px-4 -mx-4 cursor-pointer">
+                    <div class="max-w-md">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-2xl mb-2">
+                            Barba Terapêutica</h3>
+                        <p class="font-body-md text-on-surface-variant">Ritual de toalha quente, ozonioterapia,
+                            alinhamento preciso dos fios e hidratação profunda com óleos essenciais.</p>
+                    </div><span
+                        class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors transform group-hover:translate-x-2">arrow_forward</span>
+                </div>
+                <div
+                    class="group border-b border-[#433A39] py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 fade-up hover:bg-surface-container-low transition-colors px-4 -mx-4 cursor-pointer">
+                    <div class="max-w-md">
+                        <h3
+                            class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors text-2xl mb-2">
+                            Experiência Completa</h3>
+                        <p class="font-body-md text-on-surface-variant">A fusão do Corte Premium e Barba Terapêutica,
+                            acompanhada de massagem capilar e drink cortesia do nosso bar.</p>
+                    </div><span
+                        class="material-symbols-outlined text-outline-variant group-hover:text-primary transition-colors transform group-hover:translate-x-2">arrow_forward</span>
+                </div>
+                <div
+                    class="group py-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 fade-up hover:bg-surface-container-low transition-colors px-4 -mx-4 cursor-pointer">
+                    <div class="max-w-md">
+                        <h3
+                            class="font-headline-md text-headline-md text-gold-muted transition-colors text-2xl mb-2 flex items-center gap-2">
+                            Clube 11&amp;26 <span class="material-symbols-outlined text-sm">verified</span></h3>
+                        <p class="font-body-md text-on-surface-variant">Assinatura mensal para manutenção impecável.
+                            Acesso ilimitado aos serviços básicos e privilégios no studio.</p>
+                    </div><span
+                        class="material-symbols-outlined text-gold-muted transition-colors transform group-hover:translate-x-2">arrow_forward</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSSA EQUIPE -->
+    <section class="py-section-padding bg-charcoal" id="equipe">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 fade-up">
+                <div><span
+                        class="font-label-caps text-label-caps text-gold-muted block mb-4 uppercase tracking-widest">Mestres
+                        do Ofício</span>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface">Nossa Equipe</h2>
+                </div>
+                <p class="font-body-md text-on-surface-variant max-w-sm mt-6 md:mt-0">Curadores de estilo dedicados a
+                    aperfeiçoar sua melhor versão.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brenda - com SVG de persona -->
+                <div class="group fade-up">
+                    <div
+                        class="aspect-[3/4] overflow-hidden bg-surface-container-highest mb-6 flex flex-col items-center justify-center grayscale">
+                        <svg class="w-28 h-28 text-outline-variant/60" fill="currentColor" viewBox="0 0 24 24"
+                            width="112" height="112">
+                            <path
+                                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                        <span class="mt-2 text-xs font-label-caps text-outline-variant tracking-widest">foto do
+                            profissional</span>
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface text-2xl mb-1 group-hover:text-primary transition-colors">
+                        Brenda</h3>
+                    <p class="font-label-caps text-label-caps text-gold-muted uppercase tracking-widest mb-4">
+                        Especialista em Visagismo</p>
+                    <p class="font-body-md text-on-surface-variant">Transformação e harmonia facial com técnicas
+                        modernas de visagismo.</p>
+                </div>
+                <!-- Carlos Daniel -->
+                <div class="group fade-up" style="transition-delay: 100ms;">
+                    <div class="aspect-[3/4] overflow-hidden bg-obsidian mb-6"><img alt="Carlos Daniel"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
+                            src="https://img-appbarber-appbeleza.s3.amazonaws.com/studio1126-kbvd%2F119812161759061804966" />
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface text-2xl mb-1 group-hover:text-primary transition-colors">
+                        Carlos Daniel</h3>
+                    <p class="font-label-caps text-label-caps text-gold-muted uppercase tracking-widest mb-4">Master
+                        Barber &amp; Corte Clássico</p>
+                    <p class="font-body-md text-on-surface-variant">Precisão milimétrica e técnicas tradicionais para um
+                        estilo impecável.</p>
+                </div>
+                <!-- Mateus Miler -->
+                <div class="group fade-up" style="transition-delay: 200ms;">
+                    <div class="aspect-[3/4] overflow-hidden bg-obsidian mb-6"><img alt="Mateus Miler"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-105"
+                            src="https://img-appbarber-appbeleza.s3.amazonaws.com/studio1126-kbvd%2F119931451743535309753" />
+                    </div>
+                    <h3
+                        class="font-headline-md text-headline-md text-on-surface text-2xl mb-1 group-hover:text-primary transition-colors">
+                        Mateus Miler</h3>
+                    <p class="font-label-caps text-label-caps text-gold-muted uppercase tracking-widest mb-4">
+                        Especialista em Barba &amp; Terapias</p>
+                    <p class="font-body-md text-on-surface-variant">Arte na lâmina reta e tratamentos faciais
+                        personalizados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS DE ASSINATURA -->
+    <section class="py-section-padding bg-obsidian border-t border-outline-variant/20" id="planos">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="text-center mb-16 fade-up"><span
+                    class="font-label-caps text-label-caps text-gold-muted block mb-4 uppercase tracking-widest">Clube
+                    de Benefícios</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Planos Ilimitados</h2>
+                <p class="font-body-lg text-on-surface-variant mt-4 max-w-2xl mx-auto">Liberdade para cuidar de você com
+                    frequência, sem se preocupar.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="bg-surface-container border border-outline-variant/30 p-8 flex flex-col fade-up hover:border-gold-muted/50 transition-all">
+                    <h3 class="font-headline-md text-headline-md text-gold-muted text-2xl mb-2">Cabelo Ilimitado</h3>
+                    <p class="text-4xl font-bold text-on-surface mb-6">R$ 100<span
+                            class="text-base font-normal text-on-surface-variant">/mês</span></p>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Corte
+                                ilimitado</span></li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Disponível
+                                todos os dias</span></li>
+                        <li class="flex items-center gap-2 text-on-surface-variant"><span
+                                class="material-symbols-outlined text-outline-variant text-sm">block</span><span>Não
+                                inclui barba</span></li>
+                    </ul><button
+                        class="w-full border border-primary text-primary py-3 hover:bg-primary hover:text-charcoal transition-colors font-label-caps">Assinar
+                        Plano</button>
+                </div>
+                <div
+                    class="bg-surface-container border border-outline-variant/30 p-8 flex flex-col fade-up hover:border-gold-muted/50 transition-all">
+                    <h3 class="font-headline-md text-headline-md text-gold-muted text-2xl mb-2">Barba Ilimitada</h3>
+                    <p class="text-4xl font-bold text-on-surface mb-6">R$ 100<span
+                            class="text-base font-normal text-on-surface-variant">/mês</span></p>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Barba
+                                ilimitada</span></li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Toalha
+                                quente e lâmina</span></li>
+                        <li class="flex items-center gap-2 text-on-surface-variant"><span
+                                class="material-symbols-outlined text-outline-variant text-sm">block</span><span>Não
+                                inclui cabelo</span></li>
+                    </ul><button
+                        class="w-full border border-primary text-primary py-3 hover:bg-primary hover:text-charcoal transition-colors font-label-caps">Assinar
+                        Plano</button>
+                </div>
+                <div
+                    class="bg-surface-container border border-gold-muted/40 p-8 flex flex-col fade-up relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-gold-muted text-obsidian text-xs px-3 py-1 font-bold">MAIS
+                        VENDIDO</div>
+                    <h3 class="font-headline-md text-headline-md text-gold-muted text-2xl mb-2">Cabelo+Barba Ilimitados
+                    </h3>
+                    <p class="text-4xl font-bold text-on-surface mb-6">R$ 180<span
+                            class="text-base font-normal text-on-surface-variant">/mês</span></p>
+                    <ul class="space-y-4 mb-8 flex-grow">
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Cabelo +
+                                Barba ilimitado</span></li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Prioridade
+                                no agendamento</span></li>
+                        <li class="flex items-center gap-2"><span
+                                class="material-symbols-outlined text-primary text-sm">check_circle</span><span>Acesso
+                                total aos dias de funcionamento</span></li>
+                    </ul><button
+                        class="w-full bg-primary text-charcoal py-3 hover:bg-gold-muted transition-colors font-label-caps font-bold">Assinar
+                        Plano</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TABELA COMPLETA DE SERVIÇOS (com ID para âncora) -->
+    <section class="py-section-padding bg-charcoal border-y border-outline-variant/20" id="tabela-servicos">
+        <div class="max-w-container-max mx-auto px-gutter">
+            <div class="text-center mb-12 fade-up">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface">Nossos Serviços</h2>
+                <p class="font-body-md text-on-surface-variant mt-2">Preços e durações para todas as necessidades</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2 fade-up">
+                <div class="space-y-1">
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Abordagem Visagista</span><span
+                            class="font-label-caps text-gold-muted">R$ 250 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Barba</span><span
+                            class="font-label-caps text-gold-muted">R$ 40 / 40 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Botox</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 80 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo</span><span
+                            class="font-label-caps text-gold-muted">R$ 40 / 40 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo + Barba</span><span
+                            class="font-label-caps text-gold-muted">R$ 75 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo + Luzes</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 140 / 160 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo + Relaxamento</span><span
+                            class="font-label-caps text-gold-muted">Consultar / 50 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo + Selagem</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 120 / 80 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo só máquina*</span><span
+                            class="font-label-caps text-gold-muted">R$ 30 / 20 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo+Barba+Sobrancelha</span><span
+                            class="font-label-caps text-gold-muted">R$ 90 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cabelo+Sobrancelha</span><span
+                            class="font-label-caps text-gold-muted">R$ 55 / 40 min</span>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Camuflagem de fios brancos</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 40 / 30 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Combo Carnaval</span><span
+                            class="font-label-caps text-gold-muted">R$ 80 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Cronograma Capilar</span><span
+                            class="font-label-caps text-gold-muted">R$ 90 / 30 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Desondulação Global</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 100 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Hidratação</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 30 / 30 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Hidratação na barba</span><span
+                            class="font-label-caps text-gold-muted">R$ 30 / 30 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">higienização de orelha</span><span
+                            class="font-label-caps text-gold-muted">R$ 15 / 10 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Higienização nasal</span><span
+                            class="font-label-caps text-gold-muted">R$ 15 / 10 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Limpeza de pele</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 60 / 50 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Luzes</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 100 / 120 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Nanopigmentação</span><span
+                            class="font-label-caps text-gold-muted">Consultar / 120 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Penteado</span><span
+                            class="font-label-caps text-gold-muted">R$ 20 / 20 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Pezinho</span><span
+                            class="font-label-caps text-gold-muted">R$ 15 / 10 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Pigmentação de barba</span><span
+                            class="font-label-caps text-gold-muted">Consultar / 20 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Platinado</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 120 / 240 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Relaxamento</span><span
+                            class="font-label-caps text-gold-muted">A partir de R$ 60 / 40 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Selagem</span><span
+                            class="font-label-caps text-gold-muted">R$ 80 / 60 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Sobrancelha</span><span
+                            class="font-label-caps text-gold-muted">R$ 15 / 20 min</span>
+                    </div>
+                    <div
+                        class="service-table-row flex justify-between items-center border-l border-transparent pl-3 py-2">
+                        <span class="font-body-md text-on-surface">Tintura</span><span
+                            class="font-label-caps text-gold-muted">Consultar / 40 min</span>
+                    </div>
+                </div>
+            </div>
+            <p class="text-xs text-on-surface-variant text-center mt-8">*Cabelo só máquina: passar somente 1 pente no
+                cabelo todo.</p>
+        </div>
+    </section>
+
+    <!-- Localização + Formas de Pagamento e Contato (com Google Maps iframe e link de rota) -->
+    <section class="py-section-padding bg-obsidian" id="localizacao">
+        <div class="max-w-container-max mx-auto px-gutter grid grid-cols-1 lg:grid-cols-2 gap-stack-lg">
+            <div class="fade-up">
+                <span
+                    class="font-label-caps text-label-caps text-gold-muted block mb-4 uppercase tracking-widest">Visite-nos</span>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface mb-8">Onde Estamos</h2>
+                <div class="flex flex-col gap-8 mb-10">
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary mt-1">location_on</span>
+                        <div>
+                            <h4 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-2">
+                                Endereço</h4>
+                            <p class="font-body-md text-on-surface-variant">Avenida Minas Gerais, R. 35, 32B - entre a
+                                33 e a - Centro, Goianésia - GO, 76380-002</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary mt-1">schedule</span>
+                        <div>
+                            <h4 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest mb-2">
+                                Horário de Funcionamento</h4>
+                            <p class="font-body-md text-on-surface-variant">Segunda a Sexta: 08h às 20h<br />Sábado: 08h
+                                às 16h</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Botão Traçar Rota com link do Google Maps -->
+                <a href="https://maps.app.goo.gl/HiYWs6xzmz6dXKfw7" target="_blank" rel="noopener noreferrer"
+                    class="inline-block bg-transparent border border-primary text-primary font-label-caps text-label-caps px-8 py-4 uppercase tracking-widest hover:bg-primary hover:text-charcoal transition-all w-full sm:w-auto text-center">Traçar
+                    Rota</a>
+            </div>
+            <div class="fade-up flex flex-col gap-6">
+                <!-- Mapa incorporado do Google Maps -->
+                <div class="w-full h-64 overflow-hidden rounded-lg border border-outline-variant/30">
+                    <iframe class="w-full h-full map-iframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.126455128833!2d-49.105985!3d-15.817541!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a193cc3e9a849%3A0xb9b7aad07ea553c4!2sAv.%20Minas%20Gerais%2C%20R.%2035%2C%2032B%20-%20Centro%2C%20Goian%C3%A9sia%20-%20GO%2C%2076380-002!5e0!3m2!1spt-BR!2sbr!4v1713900000000!5m2!1spt-BR!2sbr"
+                        style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <!-- Formas de Pagamento e Contato -->
+                <div class="bg-surface-container p-6 border border-outline-variant/20">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-6">Formas de Pagamento</h3>
+                    <div class="flex flex-wrap gap-3 mb-10"><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Dinheiro</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Cartão
+                            de Crédito</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Cartão
+                            de Débito</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">PIX</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Visa
+                            (crédito/débito)</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Mastercard
+                            (crédito/débito)</span><span
+                            class="bg-surface-container-high px-4 py-2 text-on-surface-variant rounded-md text-sm">Elo
+                            (crédito/débito)</span></div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-4">Contato</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-primary">call</span><a href="tel:62986083788"
+                                class="text-on-surface-variant hover:text-primary transition-colors">(62) 98608-3788</a>
+                        </div>
+                        <div class="flex items-center gap-3"><span
+                                class="material-symbols-outlined text-primary">chat</span><a
+                                href="https://wa.me/5562986083788"
+                                class="text-on-surface-variant hover:text-primary transition-colors">(62) 98608-3788
+                                (WhatsApp)</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full py-stack-lg bg-surface-container-lowest border-t border-outline-variant/20">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-gutter gap-stack-sm w-full max-w-container-max mx-auto fade-up">
+            <div class="flex flex-col items-center md:items-start gap-4"><img alt="Studio 11&amp;26 Logo"
+                    class="h-12 w-12 object-contain"
+                    src="https://img-appbarber-appbeleza.s3.amazonaws.com/studio1126-kbvd%2F1764730302292" />
+                <p class="font-headline-md text-headline-md uppercase tracking-widest text-on-surface text-xl">Studio
+                    11&amp;26</p>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-2 italic">The Art of Grooming.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-6">
+                <div class="flex gap-6"><a class="text-on-surface-variant hover:text-primary transition-colors"
+                        href="#"><span class="font-label-caps text-label-caps">Instagram</span></a><a
+                        class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span
+                            class="font-label-caps text-label-caps">WhatsApp</span></a><a
+                        class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span
+                            class="font-label-caps text-label-caps">Facebook</span></a></div>
+                <div class="flex gap-4 text-on-surface-variant font-label-caps text-label-caps text-xs"><a
+                        class="hover:text-primary transition-colors" href="#">Políticas</a><span>|</span><a
+                        class="hover:text-primary transition-colors" href="#">Termos</a></div>
+                <p class="font-body-md text-body-md text-on-surface-variant text-sm mt-4">© 2024 Studio 11&amp;26. Todos
+                    os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }); }, observerOptions);
+            document.querySelectorAll('.fade-up').forEach(element => observer.observe(element));
+            const nav = document.getElementById('main-nav');
+            window.addEventListener('scroll', () => { if (window.scrollY > 50) { nav.classList.add('shadow-lg'); nav.classList.replace('bg-surface/80', 'bg-surface/95'); } else { nav.classList.remove('shadow-lg'); nav.classList.replace('bg-surface/95', 'bg-surface/80'); } });
+
+            // Smooth scroll for anchor link
+            document.querySelector('a[href="#tabela-servicos"]').addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector('#tabela-servicos').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
